@@ -7,7 +7,7 @@ int main(void)
 {
     const char *f;
     const uint32_t size = load(&f, INPUT_FILENAME);
-    const clock_t begin = clock();
+    const uint64_t begin = now();
 
     uint8_t index = 0;
     uint16_t total = 0, total3 = 0;
@@ -30,10 +30,11 @@ int main(void)
             total += SCORE(TOCHR(masks[mi] & b));
             masks[mi] |= b;
 
-            total3 += (mi == 2) * SCORE(TOCHR(masks[0] & masks[1] & masks[2]));
+            if (mi == 2)
+                total3 += SCORE(TOCHR(masks[0] & masks[1] & masks[2]));
             p = ++i;
         }
 
-    printf("%luns\n", clock() - begin);
+    report(begin);
     printf("%d\n%d\n", total, total3);
 }

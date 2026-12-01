@@ -6,8 +6,7 @@ int main(void)
 {
     const char *f;
     const uint32_t size = load(&f, INPUT_FILENAME);
-
-    clock_t begin = clock();
+    const uint64_t begin = now();
 
     uint16_t fi = 4;
     uint32_t set = B(0) ^ B(1) ^ B(2) ^ B(3);
@@ -19,8 +18,6 @@ int main(void)
     for (; gi < size && __builtin_popcount(set) != 14; ++gi)
         set ^= B(gi) ^ B(gi - 14);
 
-    clock_t end = clock();
-    printf("%luns\n", end - begin);
-
+    report(begin);
     printf("%d\n%d\n", fi, gi);
 }

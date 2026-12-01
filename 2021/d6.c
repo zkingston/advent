@@ -7,6 +7,7 @@ int main(void)
 {
     const char *f;
     const uint32_t size = load(&f, INPUT_FILENAME);
+    const uint64_t begin = now();
 
     uint64_t fish[9] = {0};
     for (uint32_t i = 0; i < size; i += 2)
@@ -24,5 +25,6 @@ int main(void)
     for (uint8_t i = 0; i < 9; ++i)
         nf += fish[i];
 
-    printf("%lu\n", nf);
+    report(begin);
+    printf("%" PRIu64 "\n", nf);
 }

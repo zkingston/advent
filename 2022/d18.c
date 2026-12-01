@@ -35,6 +35,7 @@ int main(void)
 {
     const char *f;
     const uint32_t size = load(&f, INPUT_FILENAME);
+    const uint64_t begin = now();
 
     for (uint32_t i = 0; i < size; ++i)
     {
@@ -65,5 +66,6 @@ int main(void)
                           ISF(i, j, k - 1) + ISF(i, j, k + 1);
                 }
 
+    report(begin);
     printf("%d\n%d\n", s1, s2);
 }

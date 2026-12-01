@@ -38,7 +38,7 @@ int main(void)
 {
     const char *f;
     const uint32_t size = load(&f, INPUT_FILENAME);
-    const clock_t begin = clock();
+    const uint64_t begin = now();
 
     struct Monkey m[M] = {0}, n[M];
     for (uint32_t i = 0; i < size; ++mi)
@@ -84,6 +84,6 @@ int main(void)
     const uint64_t a = simulate(m, 20, true);
     const uint64_t b = simulate(n, 10000, false);
 
-    printf("%luns\n", clock() - begin);
-    printf("%lu\n%lu\n", a, b);
+    report(begin);
+    printf("%" PRIu64 "\n%" PRIu64 "\n", a, b);
 }

@@ -4,7 +4,7 @@ int main(void)
 {
     const char *f;
     const uint32_t size = load(&f, INPUT_FILENAME);
-    const clock_t begin = clock();
+    const uint64_t begin = now();
 
     uint64_t r[2] = {0}, j = 0, t1 = 0, t2 = 0;
     for (uint32_t i = 0; i < size; ++i)
@@ -45,6 +45,6 @@ int main(void)
             r[j] = r[j] * 10 + c - '0';
     }
 
-    printf("%luns\n", clock() - begin);
-    printf("%lu %lu\n", t1, t2);
+    report(begin);
+    printf("%" PRIu64 " %" PRIu64 "\n", t1, t2);
 }

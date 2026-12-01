@@ -4,6 +4,7 @@ int main(void)
 {
     const char *f;
     const uint32_t size = load(&f, INPUT_FILENAME);
+    const uint64_t begin = now();
 
     uint16_t x = 0, ht = 0, dt = 0;
     int16_t line[4] = {0};
@@ -51,6 +52,7 @@ int main(void)
             dt += diag[i][j] > 1;
         }
 
+    report(begin);
     printf("%d\n%d\n", ht, dt);
 }
 

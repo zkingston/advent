@@ -1,9 +1,12 @@
 #ifndef ADVENT
 #define ADVENT
 
+#define _DEFAULT_SOURCE  // glibc: expose clock_gettime under -std=c2x
+
 #include <time.h>
 #include <ctype.h>
 #include <fcntl.h>
+#include <inttypes.h>
 #include <limits.h>
 #include <stdbool.h>
 #include <stddef.h>
@@ -24,12 +27,40 @@ static inline uint32_t load(const char **f, const char *filename)
     const int fd = open(filename, O_RDONLY);
 
     struct stat s;
-    fstat(fd, &s);
+    if (fd < 0 || fstat(fd, &s) < 0 ||
+        (*f = (const char *)mmap(0, (size_t)s.st_size, PROT_READ, MAP_PRIVATE, fd, 0)) == MAP_FAILED)
+    {
+        perror(filename);
+        exit(EXIT_FAILURE);
+    }
 
-    const uint32_t size = (uint32_t)s.st_size;
-    *f = (const char *)mmap(0, (size_t)s.st_size, PROT_READ, MAP_PRIVATE, fd, 0);
+    return (uint32_t)s.st_size;
+}
 
-    return size;
+static inline uint64_t now(void)
+{
+    struct timespec t;
+    clock_gettime(CLOCK_MONOTONIC_RAW, &t);
+    return (uint64_t)t.tv_sec * 1000000000 + (uint64_t)t.tv_nsec;
+}
+
+static inline void report(uint64_t begin)
+{
+    fprintf(stderr, "%.3fms\n", (double)(now() - begin) / 1e6);
+}
+
+static inline uint32_t load_u32(const void *p)
+{
+    uint32_t v;
+    memcpy(&v, p, sizeof(v));
+    return v;
+}
+
+static inline uint64_t load_u64(const void *p)
+{
+    uint64_t v;
+    memcpy(&v, p, sizeof(v));
+    return v;
 }
 
 static inline void set_no_ICANON()

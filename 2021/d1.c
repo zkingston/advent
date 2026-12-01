@@ -6,6 +6,7 @@ int main(void)
 {
     const char *f;
     const uint32_t size = load(&f, INPUT_FILENAME);
+    const uint64_t begin = now();
 
     uint16_t index = WS;
     uint16_t prior[WS];
@@ -27,5 +28,6 @@ int main(void)
             v = v * 10 + c - '0';
     }
 
+    report(begin);
     printf("%d\n%d\n", inc1, inc3);
 }

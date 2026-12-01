@@ -4,6 +4,7 @@ int main(void)
 {
     const char *f;
     const uint32_t size = load(&f, INPUT_FILENAME);
+    const uint64_t begin = now();
 
     uint32_t total = 0, power = 0;
     for (uint32_t i = 0, game = 1; i < size; ++i, ++game)
@@ -46,5 +47,6 @@ int main(void)
         }
     }
 
+    report(begin);
     printf("%u\n%u\n", total, power);
 }

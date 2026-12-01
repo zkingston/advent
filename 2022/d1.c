@@ -6,7 +6,7 @@ int main(void)
 {
     const char *f;
     const uint32_t size = load(&f, INPUT_FILENAME);
-    const clock_t begin = clock();
+    const uint64_t begin = now();
 
     uint16_t v = 0;
     uint32_t max[N_MAX + 1] = {0};
@@ -36,6 +36,6 @@ int main(void)
     for (uint8_t i = 0; i < N_MAX; ++i)
         sum += max[i];
 
-    printf("%luns\n", clock() - begin);
+    report(begin);
     printf("%d\n%d\n", max[0], sum);
 }

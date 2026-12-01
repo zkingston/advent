@@ -9,6 +9,7 @@ int main(void)
 {
     const char *f;
     const uint32_t size = load(&f, INPUT_FILENAME);
+    const uint64_t begin = now();
 
     uint32_t v1 = 0, h1 = 0;
     uint32_t v2 = 0, h2 = 0, aim = 0;
@@ -36,5 +37,6 @@ int main(void)
         }
     }
 
+    report(begin);
     printf("%d\n%d\n", v1 * h1, v2 * h2);
 }

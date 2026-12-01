@@ -11,6 +11,7 @@ int main(void)
 {
     const char *f;
     load(&f, INPUT_FILENAME);
+    const uint64_t begin = now();
 
     uint32_t copies[NC + 1] = {0}, total1 = 0, total2 = 0;
     for (uint8_t i = 0; i < NC; total2 += copies[i], ++i, ++copies[i])
@@ -36,5 +37,6 @@ int main(void)
         total1 += (tw) ? 1 << (tw - 1) : 0;
     }
 
+    report(begin);
     printf("%u\n%u\n", total1, total2);
 }

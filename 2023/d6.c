@@ -11,10 +11,15 @@ double r(uint64_t t, uint64_t d)
 int main(void)
 {
     const char *f;
-    load(&f, INPUT_FILENAME);
+    const uint32_t size = load(&f, INPUT_FILENAME);
+    const uint64_t begin = now();
+
+    char s[size + 1];
+    memcpy(s, f, size);
+    s[size] = '\0';
 
     uint32_t time[4], dist[4];
-    sscanf(f, "Time: %u %u %u %u\nDistance: %u %u %u %u\n",  //
+    sscanf(s, "Time: %u %u %u %u\nDistance: %u %u %u %u\n",  //
            time, time + 1, time + 2, time + 3,               //
            dist, dist + 1, dist + 2, dist + 3);
 
@@ -25,5 +30,8 @@ int main(void)
         ttime = ttime * NP(time[i]) + time[i], tdist = tdist * NP(dist[i]) + dist[i];
     }
 
-    printf("%lu\n%lu\n", p, (uint64_t)r(ttime, tdist));
+    const uint64_t p2 = r(ttime, tdist);
+
+    report(begin);
+    printf("%" PRIu64 "\n%" PRIu64 "\n", p, p2);
 }

@@ -27,9 +27,10 @@ int main(void)
 {
     const char *f;
     load(&f, INPUT_FILENAME);
-    const clock_t begin = clock();
+    const uint64_t begin = now();
 
     uint8_t si = 0, sj = 0, a = 0;
+    int16_t p1 = 0, p2 = 0;
     for (uint8_t i = 0; i < W; ++i)
         for (uint8_t j = 0; j < H; ++j)
         {
@@ -57,13 +58,12 @@ int main(void)
         struct Node *n = frontier[fi++];
 
         if (!a && (a = n->c == 0))
-            printf("%d\n", n->d - 1);
+            p2 = n->d - 1;
 
-        else if (n->i == si && n->j == sj)
+        if (n->i == si && n->j == sj)
         {
-            printf("%d\n", n->d - 1);
-            printf("%luns\n", clock() - begin);
-            return 0;
+            p1 = n->d - 1;
+            break;
         }
 
         if (n->i > 0)
@@ -78,4 +78,7 @@ int main(void)
         if (n->j < (H - 1))
             expand(n, 0, 1);
     }
+
+    report(begin);
+    printf("%d\n%d\n", p1, p2);
 }

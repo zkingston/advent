@@ -35,6 +35,7 @@ int main(void)
 {
     const char *f;
     load(&f, INPUT_FILENAME);
+    const uint64_t begin = now();
 
     uint8_t g[H + 2][W + 2];
     uint16_t b[H + 2][W + 2] = {0};
@@ -81,5 +82,6 @@ int main(void)
         totals[labels[i]] += sums[i];
 
     qsort(totals, ll, sizeof(uint16_t), (int (*)(const void *, const void *))cmp);
+    report(begin);
     printf("%d\n%d\n", risk, totals[0] * totals[1] * totals[2]);
 }

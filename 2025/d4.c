@@ -5,7 +5,7 @@ int main(void)
 {
     const char *f;
     load(&f, INPUT_FILENAME);
-    const clock_t begin = clock();
+    const uint64_t begin = now();
 
     bool a1[MAX_X + 2][MAX_X + 2] = {0}, a2[MAX_X + 2][MAX_X + 2] = {0};
 
@@ -13,7 +13,7 @@ int main(void)
         for (int16_t y = 0; y < MAX_X; ++y)
             a1[x + 1][y + 1] = f[x * (MAX_X + 1) + y] == '@';
 
-    uint32_t total = 0;
+    uint32_t total = 0, p1 = 0;
     for (bool k = false, changed = true; changed; k = true)
     {
         changed = false;
@@ -36,9 +36,9 @@ int main(void)
 
         memcpy(a1, a2, sizeof(a1));
         if (!k)
-            printf("%d ", total);
+            p1 = total;
     }
 
-    printf("%d\n", total);
-    printf("%luns\n", clock() - begin);
+    report(begin);
+    printf("%u %u\n", p1, total);
 }

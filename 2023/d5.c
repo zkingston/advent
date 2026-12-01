@@ -19,6 +19,7 @@ int main(void)
 {
     const char *f;
     const uint32_t size = load(&f, INPUT_FILENAME);
+    const uint64_t begin = now();
     uint32_t i = 7;
 
     uint64_t seeds[100] = {0};
@@ -45,7 +46,7 @@ int main(void)
         uint8_t ni = 0;
         const struct MapInterval *mis = (struct MapInterval *)intervals;
 
-        for (; f[i] != '\n' && i < size; ++i, ++ni)
+        for (; i < size && f[i] != '\n'; ++i, ++ni)
             for (uint8_t j = 0; f[i] != '\n'; ++i)
                 if (f[i] == ' ')
                     j++;
@@ -109,5 +110,6 @@ int main(void)
     for (uint8_t k = 1; k < nr; ++k)
         min2 = MIN(ranges[k].start, min2);
 
-    printf("%lu\n%lu\n", min, min2);
+    report(begin);
+    printf("%" PRIu64 "\n%" PRIu64 "\n", min, min2);
 }

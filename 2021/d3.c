@@ -20,6 +20,7 @@ int main(void)
 {
     const char *f;
     const uint32_t size = load(&f, INPUT_FILENAME);
+    const uint64_t begin = now();
     const uint16_t total = size / (WIDTH + 1);
 
     uint16_t counts[WIDTH] = {0}, m[total], l[total];
@@ -75,5 +76,6 @@ int main(void)
     }
     const uint16_t epsilon = ~gamma & FILTER;
 
+    report(begin);
     printf("%d\n%d\n", gamma * epsilon, ox * co);
 }

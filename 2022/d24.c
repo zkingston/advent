@@ -35,6 +35,7 @@ int main(void)
 
     const char *f;
     const uint32_t size = load(&f, INPUT_FILENAME);
+    const uint64_t begin = now();
 
     for (uint32_t i = 0, w = 0; i < size - 1; ++i, ++w)
         if (f[i] == '\n')
@@ -53,5 +54,6 @@ int main(void)
     for (; !(e[h] & ~o[h]); ++n2)  // and there again
         step();
 
+    report(begin);
     printf("%u\n%u\n", n1, n1 + n2);
 }

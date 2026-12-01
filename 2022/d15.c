@@ -25,7 +25,7 @@ static inline void read_int(int32_t *v, char stop)
 int main(void)
 {
     const uint32_t size = load(&f, INPUT_FILENAME);
-    const clock_t begin = clock();
+    const uint64_t begin = now();
 
     struct Sensor sensors[UINT8_MAX] = {0};
     uint8_t n = 0;
@@ -57,7 +57,6 @@ int main(void)
             min = MIN(s->x - (s->d - d), min);
         }
     }
-    printf("%d\n", max - min);
 
     /**
      *   /\  <- neg lines  check intersection of neg and pos +1,
@@ -75,8 +74,9 @@ int main(void)
         neg[i * 2 + 1] = s->x + s->y - s->d - 1;
     }
 
-    for (uint8_t i = 0; i < n * 2; ++i)
-        for (uint8_t j = 0; j < n * 2; ++j)
+    int64_t p2 = 0;
+    for (uint8_t i = 0; i < n * 2 && !p2; ++i)
+        for (uint8_t j = 0; j < n * 2 && !p2; ++j)
         {
             int32_t x = (neg[j] - pos[i]) / 2, y = (pos[i] + neg[j]) / 2;
             if (x < 0 || x > MX || y < 0 || y > MX)
@@ -90,10 +90,9 @@ int main(void)
             }
 
             if (v)
-            {
-                printf("%ld\n", MX * (int64_t)x + (int64_t)y);
-                printf("%luns\n", clock() - begin);
-                return 0;
-            }
+                p2 = MX * (int64_t)x + (int64_t)y;
         }
+
+    report(begin);
+    printf("%d\n%" PRId64 "\n", max - min, p2);
 }

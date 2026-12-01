@@ -11,7 +11,7 @@ int main(void)
 {
     const char *f;
     load(&f, INPUT_FILENAME);
-    const clock_t begin = clock();
+    const uint64_t begin = now();
 
     struct Cell c[D + 2][D + 2] = {0}, df;
     memset(&df, 0xFF, sizeof(df));
@@ -39,8 +39,10 @@ int main(void)
                 e->lu[k] = u->lu[k] + 1;
             }
 
-            e->ll[l->g] = 1;
-            e->lu[u->g] = 1;
+            if (l->g >= 0)
+                e->ll[l->g] = 1;
+            if (u->g >= 0)
+                e->lu[u->g] = 1;
         }
 
     int32_t score = 0, visible = 0;
@@ -60,8 +62,10 @@ int main(void)
                 e->ld[k] = d->ld[k] + 1;
             }
 
-            e->lr[r->g] = 1;
-            e->ld[d->g] = 1;
+            if (r->g >= 0)
+                e->lr[r->g] = 1;
+            if (d->g >= 0)
+                e->ld[d->g] = 1;
 
             int8_t sl = D, sr = D, su = D, sd = D;
             for (uint8_t k = e->g; k < 10; ++k)
@@ -75,6 +79,6 @@ int main(void)
             score = MAX(score, sl * sr * su * sd);
         }
 
-    printf("%luns\n", clock() - begin);
+    report(begin);
     printf("%d\n%d\n", visible, score);
 }

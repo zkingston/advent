@@ -7,7 +7,7 @@ int main(void)
 {
     const char *f;
     const uint32_t size = load(&f, INPUT_FILENAME);
-    const clock_t begin = clock();
+    const uint64_t begin = now();
 
     uint16_t px = 0, py = 0, my = 0;
     bool o[W][H] = {0};
@@ -44,16 +44,16 @@ int main(void)
     for (uint16_t xi = 0; xi < W; ++xi)
         o[xi][my + 2] = true;
 
-    bool drop = false;
-    uint32_t n = 0;
-    for (;; ++n)
+    bool drop = false, full = false;
+    uint32_t n = 0, p1 = 0;
+    for (; !full; ++n)
     {
         uint16_t x = 500, y = 0;
         for (;;)
         {
             if (!drop && y >= my)
             {
-                printf("%d\n", n);
+                p1 = n;
                 drop = true;
             }
             else if (!o[x][y + 1])
@@ -64,16 +64,13 @@ int main(void)
                 x++, y++;
             else
             {
-                if (x == 500 && y == 0)
-                {
-                    printf("%d\n", n + 1);
-                    printf("%luns\n", clock() - begin);
-                    return 0;
-                }
-
+                full = x == 500 && y == 0;
                 o[x][y] = true;
                 break;
             }
         }
     }
+
+    report(begin);
+    printf("%d\n%d\n", p1, n);
 }

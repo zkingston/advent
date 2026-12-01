@@ -11,7 +11,7 @@ int main(void)
 {
     const char *f;
     const uint32_t size = load(&f, INPUT_FILENAME);
-    const clock_t begin = clock();
+    const uint64_t begin = now();
 
     uint16_t n = 0;
     for (uint32_t i = 0; i < size; ++i)
@@ -33,6 +33,6 @@ int main(void)
 
     qsort(v, c, sizeof(uint16_t), (int (*)(const void *, const void *))cmp);
 
-    printf("%luns\n", clock() - begin);
+    report(begin);
     printf("%u %u\n", v[0] * v[1] * v[2], v[c - 1] * v[c - 2] * v[c - 3]);
 }

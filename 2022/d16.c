@@ -12,10 +12,10 @@ struct Valve
 struct Valve valves[UINT8_MAX] = {0};
 uint16_t posv[UINT8_MAX] = {AA, 0}, all_opened = 0;  // AA is always 0
 uint8_t vidx[UINT16_MAX] = {0}, dist[UINT8_MAX][UINT8_MAX], nv = 0, np = 1;
+uint16_t (*memo)[31][UINT16_MAX][UINT8_MAX];
 
 static inline uint16_t dp(uint8_t time, uint8_t pos, uint16_t opened, bool elephant)
 {
-    static uint16_t memo[2][31][UINT16_MAX][UINT8_MAX] = {0};
     if (memo[elephant][time][opened][pos] || !opened)
         return memo[elephant][time][opened][pos];
 
@@ -42,7 +42,8 @@ int main(void)
 {
     const char *f;
     const uint32_t size = load(&f, INPUT_FILENAME);
-    const clock_t begin = clock();
+    const uint64_t begin = now();
+    memo = calloc(2, sizeof(*memo));
 
     for (uint32_t i = 6; i < size; i += 9)
     {
@@ -89,6 +90,6 @@ int main(void)
     const uint16_t a = dp(30, vidx[AA], all_opened, false);
     const uint16_t b = dp(26, vidx[AA], all_opened, true);
 
-    printf("%luns\n", clock() - begin);
+    report(begin);
     printf("%u\n%u\n", a, b);
 }

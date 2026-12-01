@@ -17,7 +17,7 @@ static inline int64_t mix(const int64_t file[], uint16_t n, uint8_t times)
             for (; indices[j] != i && j < n; ++j)
                 ;
 
-            SHIFT(indices + j + 1, -1, n - j);            // pop
+            SHIFT(indices + j + 1, -1, n - j - 1);        // pop
             const int64_t r = (j + file[i]) % (n - 1);    // shift
             const int64_t k = (r < 0) ? r + (n - 1) : r;  //
             SHIFT(indices + k, 1, n - k - 1);             // push
@@ -35,6 +35,7 @@ int main(void)
 {
     const char *f;
     const uint32_t size = load(&f, INPUT_FILENAME);
+    const uint64_t begin = now();
 
     int64_t file[M] = {0}, encr[M];
     uint16_t n = 0;
@@ -49,5 +50,8 @@ int main(void)
         encr[n] = KEY * (file[n] = (1 - 2 * negative) * file[n]);
     }
 
-    printf("%ld\n%ld\n", mix(file, n, 1), mix(encr, n, 10));
+    const int64_t p1 = mix(file, n, 1), p2 = mix(encr, n, 10);
+
+    report(begin);
+    printf("%" PRId64 "\n%" PRId64 "\n", p1, p2);
 }

@@ -13,6 +13,7 @@ int main(void)
 {
     const char *f;
     const uint32_t size = load(&f, INPUT_FILENAME);
+    const uint64_t begin = now();
 
     pair['('] = ')';
     pair['['] = ']';
@@ -67,6 +68,7 @@ int main(void)
 
     qsort(acs, acsp, sizeof(uint64_t), (int (*)(const void *, const void *))cmp);
 
+    report(begin);
     printf("%u\n", total);
-    printf("%lu\n", acs[acsp / 2]);
+    printf("%" PRIu64 "\n", acs[acsp / 2]);
 }

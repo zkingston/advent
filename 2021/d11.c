@@ -4,6 +4,7 @@ int main(void)
 {
     const char *f;
     load(&f, INPUT_FILENAME);
+    const uint64_t begin = now();
 
     uint8_t grid[10][10];
     bool flashed[10][10] = {0};
@@ -12,7 +13,7 @@ int main(void)
         for (uint8_t j = 0; j < 10; ++j)
             grid[i][j] = f[i * 11 + j] - '0';
 
-    uint16_t flash = 0;
+    uint16_t flash = 0, p1 = 0, p2 = 0;
     for (uint16_t k = 0;; ++k)
     {
         bzero(flashed, sizeof(flashed));
@@ -34,7 +35,8 @@ int main(void)
                             {
                                 const int8_t ix = i + ii;
                                 const int8_t jx = j + jj;
-                                grid[ix][jx] += (ii || jj) && 0 <= ix && ix <= 9 && 0 <= jx && jx <= 9;
+                                if ((ii || jj) && 0 <= ix && ix <= 9 && 0 <= jx && jx <= 9)
+                                    grid[ix][jx]++;
                             }
                     }
         }
@@ -51,12 +53,15 @@ int main(void)
                     all = false;
 
         if (k == 99)
-            printf("%u\n", flash);
+            p1 = flash;
 
         if (all)
         {
-            printf("%u\n", k + 1);
+            p2 = k + 1;
             break;
         }
     }
+
+    report(begin);
+    printf("%u\n%u\n", p1, p2);
 }

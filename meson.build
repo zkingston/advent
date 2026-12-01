@@ -13,6 +13,7 @@ project(
 )
 
 fs = import('fs')
+sh = find_program('sh')
 
 c_args = [
   '-fsanitize-recover=all',
@@ -24,9 +25,13 @@ link_args = ['-fsanitize-recover=all']
 cc = meson.get_compiler('c')
 m_dep = cc.find_library('m', required : true)
 
-foreach year : [2021, 2022, 2023, 2025, 2026]
-  foreach day : range(26)
-    ystr = year.to_string()
+foreach year : range(2015, 2100)
+  ystr = year.to_string()
+  if not fs.is_dir(ystr)
+    continue
+  endif
+
+  foreach day : range(1, 26)
     dstr = day.to_string()
 
     script_filename = ystr + '/d' + dstr + '.c'
@@ -36,7 +41,7 @@ foreach year : [2021, 2022, 2023, 2025, 2026]
 
     input_filename = meson.current_source_dir() + '/' + ystr + '/input/d' + dstr + '.txt'
 
-    executable(
+    exe = executable(
       ystr + '_d' + dstr,
       script_filename,
       include_directories: ['include'],
@@ -44,5 +49,16 @@ foreach year : [2021, 2022, 2023, 2025, 2026]
       link_args: link_args,
       dependencies : m_dep
     )
+
+    answer_filename = ystr + '/answer/d' + dstr + '.txt'
+    if fs.exists(answer_filename)
+      test(
+        ystr + '_d' + dstr,
+        sh,
+        args: ['-c', 'out=$("$0") && printf "%s\\n" "$out" | diff -u "$1" -', exe, files(answer_filename)],
+        suite: ystr,
+        timeout: 300,
+      )
+    endif
   endforeach
 endforeach

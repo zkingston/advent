@@ -4,6 +4,7 @@ int main(void)
 {
     const char *f;
     const uint32_t size = load(&f, INPUT_FILENAME);
+    const uint64_t begin = now();
 
     uint32_t total = 0, sum = 0;
     for (uint32_t i = 0; i < size - 1;)
@@ -75,5 +76,6 @@ int main(void)
         sum += value;
     }
 
+    report(begin);
     printf("%d\n%d\n", total, sum);
 }

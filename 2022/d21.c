@@ -44,11 +44,12 @@ int main(void)
 {
     const char *f;
     const uint32_t size = load(&f, INPUT_FILENAME);
+    const uint64_t begin = now();
 
     for (uint32_t i = 0; i < size; ++n)
     {
         struct Monkey *m = &monkeys[n];
-        m->n = *(uint32_t *)(f + i);
+        m->n = load_u32(f + i);
         i += 6;
 
         if ('0' <= f[i] && f[i] <= '9')
@@ -60,17 +61,17 @@ int main(void)
         }
         else
         {
-            m->a = *(uint32_t *)(f + i);
+            m->a = load_u32(f + i);
             i += 5;
             m->op = (f[i] == '+') ? ADD : ((f[i] == '-') ? SUB : ((f[i] == '*') ? MUL : DIV));
             i += 2;
-            m->b = *(uint32_t *)(f + i);
+            m->b = load_u32(f + i);
             i += 5;
         }
     }
 
     uint16_t r = find(root), h = find(humn);
-    printf("%ld\n", math(r));
+    const int64_t p1 = math(r);
 
     monkeys[r].op = SUB;
     monkeys[h].a = 0;
@@ -87,5 +88,6 @@ int main(void)
         else if ((prior = m > 0))
             monkeys[h].a += inc;
 
-    printf("%lu\n", monkeys[h].a);
+    report(begin);
+    printf("%" PRId64 "\n%" PRId64 "\n", p1, monkeys[h].a);
 }

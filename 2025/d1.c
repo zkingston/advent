@@ -4,7 +4,7 @@ int main(void)
 {
     const char *f;
     const uint32_t size = load(&f, INPUT_FILENAME);
-    const clock_t begin = clock();
+    const uint64_t begin = now();
 
     int16_t l = 1, d = 50, v = 0, z = 0, s = 0;
     for (uint32_t i = 0; i < size; ++i)
@@ -24,6 +24,6 @@ int main(void)
             v = v * 10 + c - '0';
     }
 
-    printf("%luns\n", clock() - begin);
+    report(begin);
     printf("%d %d\n", z, s);
 }

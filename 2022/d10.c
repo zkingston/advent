@@ -3,20 +3,20 @@
 #define INTERESTING(x) (x >= 20 && ((x - 20) % 40) == 0)
 
 int32_t x = 1, cycle = 1, strength = 0;
+char screen[6 * 41 + 1];
 
 static inline void crt()
 {
-    const int32_t column = (cycle - 1) % 40;
-    if (column == 0)
-        putchar('\n');
-    putchar((abs(column - x) < 2) ? '#' : ' ');
+    const int32_t column = (cycle - 1) % 40, row = (cycle - 1) / 40;
+    screen[row * 41 + column] = (abs(column - x) < 2) ? '#' : ' ';
+    screen[row * 41 + 40] = '\n';
 }
 
 int main(void)
 {
     const char *f;
     const uint32_t size = load(&f, INPUT_FILENAME);
-    const clock_t begin = clock();
+    const uint64_t begin = now();
 
     for (uint32_t i = 0; i < size; ++i, ++cycle)
     {
@@ -46,6 +46,6 @@ int main(void)
         x += v;
     }
 
-    printf("\n%luns", clock() - begin);
-    printf("\n%d\n", strength);
+    report(begin);
+    printf("%d\n%s", strength, screen);
 }

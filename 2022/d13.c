@@ -86,7 +86,7 @@ static inline int compare_lists(const uint16_t *i, const uint16_t *j)
 int main(void)
 {
     const uint32_t size = load(&f, INPUT_FILENAME);
-    const clock_t begin = clock();
+    const uint64_t begin = now();
 
     struct List *p1 = &ls[0], *p2 = &ls[1];  // [[2]], [[6]]
     p1->l[0].l = 1, p1->l[0].e[0] = 1, p1->l[0].n = 1;
@@ -122,6 +122,6 @@ int main(void)
     for (uint16_t i = 0; i < 2 + (n - 1) * 2 && (!a || !b); ++i)
         a = (idx[i] == 0) ? i : a, b = (idx[i] == 1) ? i : b;
 
-    printf("%luns\n", clock() - begin);
+    report(begin);
     printf("%d\n%d\n", sum, (a + 1) * (b + 1));
 }

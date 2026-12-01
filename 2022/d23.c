@@ -53,6 +53,7 @@ int main(void)
 {
     const char *f;
     const uint32_t size = load(&f, INPUT_FILENAME) - 1;
+    const uint64_t begin = now();
 
     EArray elves1 = {0}, elves2 = {0};
     AABB aabb1 = {I, 0, I, 0}, aabb2 = {M, 0, M, 0};
@@ -71,6 +72,7 @@ int main(void)
     EArray *curr = &elves1, *next = &elves2;
     AABB *cab = &aabb1, *nab = &aabb2;
 
+    uint32_t p1 = 0, p2 = 0;
     for (uint16_t k = 0;; ++k)
     {
         bool moved = false;
@@ -96,7 +98,7 @@ int main(void)
 
         if (!moved)
         {
-            printf("%d\n", k + 1);
+            p2 = k + 1;
             break;
         }
 
@@ -108,13 +110,11 @@ int main(void)
         (*nab)[1] = (*nab)[3] = 0;
 
         if (k == 9)
-        {
-            uint32_t s = 0;
             for (uint16_t j = (*cab)[2]; j <= (*cab)[3]; ++j)
                 for (uint16_t i = (*cab)[0]; i <= (*cab)[1]; ++i)
-                    s += !(*curr)[i][j];
-
-            printf("%d\n", s);
-        }
+                    p1 += !(*curr)[i][j];
     }
+
+    report(begin);
+    printf("%u\n%u\n", p1, p2);
 }

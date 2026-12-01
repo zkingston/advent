@@ -76,6 +76,7 @@ int main(void)
 {
     const char *f;
     const uint32_t size = load(&f, INPUT_FILENAME);
+    const uint64_t begin = now();
 
     bool two;
     for (uint32_t i = 34; i < size; ++n, i += 46 + two + (n > 9))
@@ -97,6 +98,8 @@ int main(void)
     for (uint8_t i = 1; i < n; ++i)
         s += i * simulate(bp[i], 24);
 
-    printf("%d\n", s);
-    printf("%d\n", simulate(bp[1], 32) * simulate(bp[2], 32) * simulate(bp[3], 32));
+    const uint32_t p2 = simulate(bp[1], 32) * simulate(bp[2], 32) * simulate(bp[3], 32);
+
+    report(begin);
+    printf("%d\n%u\n", s, p2);
 }

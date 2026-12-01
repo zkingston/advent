@@ -4,6 +4,7 @@ int main(void)
 {
     const char *f;
     const uint32_t size = load(&f, INPUT_FILENAME);
+    const uint64_t begin = now();
 
     uint16_t x = 0;
     uint16_t pos[UINT16_MAX] = {0};
@@ -31,6 +32,7 @@ int main(void)
         qf = (q > qf) ? qf : q;
     }
 
+    report(begin);
     printf("%u\n%u\n", pf, qf);
 }
 

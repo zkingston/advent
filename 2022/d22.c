@@ -140,6 +140,7 @@ int main(void)
 {
     const char *f;
     const uint32_t size = load(&f, INPUT_FILENAME);
+    const uint64_t begin = now();
 
     uint32_t i = 0, w = 0, h = 0;
     for (uint16_t x = 0;; ++i, ++x)
@@ -154,13 +155,13 @@ int main(void)
             input[x][h] = OCCUP;
 
 
-    for (; i < size - 1; ++ns)
+    for (++i; i < size - 1; ++ns)
         if (f[i] == 'L')
             steps[ns].length = 1, steps[ns].turn = true, i++;
         else if (f[i] == 'R')
             steps[ns].length = 3, steps[ns].turn = true, i++;
         else
-            for (; f[i] != 'L' && f[i] != 'R'; ++i)
+            for (; f[i] != 'L' && f[i] != 'R' && f[i] != '\n'; ++i)
                 steps[ns].length = steps[ns].length * 10 + f[i] - '0';
 
     g = gcd(w, h);
@@ -193,5 +194,8 @@ int main(void)
             for (uint8_t d = 0; d < 4; ++d)
                 fill_missing_torus(i, d), fill_missing_cube(i, d);
 
-    printf("%d\n%d\n", follow(p1), follow(p2));
+    const uint32_t a1 = follow(p1), a2 = follow(p2);
+
+    report(begin);
+    printf("%u\n%u\n", a1, a2);
 }

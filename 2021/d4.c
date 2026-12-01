@@ -10,6 +10,7 @@ int main(void)
 {
     const char *f;
     const uint32_t size = load(&f, INPUT_FILENAME);
+    const uint64_t begin = now();
 
     uint32_t i = 0;
     uint8_t b = 1;
@@ -78,5 +79,6 @@ int main(void)
             gm += !C(M(values[mb][j][k]), mask[m]) * values[mb][j][k];
         }
 
+    report(begin);
     printf("%d\n%d\n", gl * play[l], gm * play[m]);
 }
