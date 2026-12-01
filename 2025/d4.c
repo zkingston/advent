@@ -36,9 +36,9 @@ int main(void)
 
         memcpy(a1, a2, sizeof(a1));
         if (!k)
-            printf("%lu ", total);
+            printf("%d ", total);
     }
 
-    printf("%lu\n", total);
+    printf("%d\n", total);
     printf("%luns\n", clock() - begin);
 }
